@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>صلواتي</title>
+<meta name="theme-color" content="#5a1a22">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="صلواتي">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#f7f1e3;--card:#fffaf0;--ink:#2b1d14;--mute:#7a6a58;--red:#7a1f2b;--gold:#b08a3e;--line:#e3d5b8;--size:21px}
+@media(prefers-color-scheme:dark){:root{--bg:#17110e;--card:#221a15;--ink:#f1e6d2;--mute:#a8967d;--red:#e0a0a6;--gold:#c9a45a;--line:#3a2d22}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Geeza Pro","Noto Naskh Arabic","Amiri",serif;font-size:17px;line-height:1.6}
+header{position:sticky;top:0;background:#5a1a22;color:#f6e7c1;padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;display:flex;align-items:center;gap:10px;border-bottom:3px solid var(--gold);z-index:2}
+header h1{font-size:21px;margin:0;flex:1}
+header button{background:none;border:1px solid #f6e7c155;color:inherit;border-radius:8px;min-width:42px;min-height:40px;font:inherit}
+main{max-width:640px;margin:auto;padding:16px 16px calc(env(safe-area-inset-bottom) + 40px)}
+h2{color:var(--red);font-size:18px;margin:22px 0 8px}
+.item{display:block;width:100%;text-align:right;background:var(--card);color:inherit;border:1px solid var(--line);border-radius:12px;padding:14px;margin:8px 0;font:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{text-align:center;padding:22px 8px;margin:0;border-top:4px solid var(--gold)}
+.tile b{display:block;color:var(--red);font-size:19px}
+small{color:var(--mute)}
+input,textarea{width:100%;font:inherit;background:var(--card);color:inherit;border:1px solid var(--line);border-radius:10px;padding:11px;margin:5px 0}
+.body{white-space:pre-wrap;font-size:var(--size);line-height:2.1}
+.btn{background:#7a1f2b;color:#fff;border:0;border-radius:10px;padding:11px 18px;font:inherit;margin:5px 0 5px 6px}
+.alt{background:transparent;color:var(--red);border:1px solid var(--red)}
+.row{display:flex;gap:8px;align-items:center}
+.row .item{flex:1}
+</style>
+</head>
+<body>
+<header><button id="back" aria-label="رجوع">›</button><h1 id="title"></h1><span id="tools"></span></header>
+<main id="main"></main>
+<script>
+const SEED = {"version": 1, "prayers": [{"id": "heavenly-king", "cat": "صلوات أساسية", "title": "أيها الملك السماوي", "body": "أيّها الملك السماوي المعزّي، روح الحق، الحاضر في كل مكان والمالئ الكل، كنز الصالحات ورازق الحياة، هلمّ واسكن فينا، وطهّرنا من كل دنس، وخلّص أيها الصالح نفوسنا."}, {"id": "trisagion", "cat": "صلوات أساسية", "title": "قدوس الله", "body": "قدوسٌ الله، قدوسٌ القوي، قدوسٌ الذي لا يموت، ارحمنا. (ثلاثاً)\n\nالمجد للآب والابن والروح القدس، الآن وكل أوان وإلى دهر الداهرين. آمين."}, {"id": "holy-trinity", "cat": "صلوات أساسية", "title": "أيها الثالوث القدوس", "body": "أيها الثالوث القدوس ارحمنا. يا رب اغفر خطايانا. يا سيد تجاوز عن سيئاتنا. يا قدوس اطّلع واشفِ أمراضنا من أجل اسمك.\n\nيا رب ارحم. (ثلاثاً)"}, {"id": "our-father", "cat": "صلوات أساسية", "title": "الصلاة الربانية", "body": "أبانا الذي في السماوات، ليتقدّس اسمك، ليأتِ ملكوتك، لتكن مشيئتك كما في السماء كذلك على الأرض. خبزنا الجوهري أعطنا اليوم، واترك لنا ما علينا كما نترك نحن لمن لنا عليه، ولا تدخلنا في تجربة، لكن نجّنا من الشرير."}, {"id": "creed", "cat": "صلوات أساسية", "title": "دستور الإيمان", "body": "أؤمن بإلهٍ واحد، آبٍ ضابط الكل، خالق السماء والأرض، كل ما يُرى وما لا يُرى.\n\nوبربٍّ واحدٍ يسوع المسيح، ابن الله الوحيد، المولود من الآب قبل كل الدهور، نورٍ من نور، إلهٍ حقٍّ من إلهٍ حقّ، مولودٍ غير مخلوق، مساوٍ للآب في الجوهر، الذي به كان كل شيء.\n\nالذي من أجلنا نحن البشر، ومن أجل خلاصنا، نزل من السماء، وتجسّد من الروح القدس ومن مريم العذراء وتأنّس.\n\nوصُلب عنّا على عهد بيلاطس البنطي، وتألّم وقُبر، وقام في اليوم الثالث على ما في الكتب، وصعد إلى السماء، وجلس عن يمين الآب، وأيضاً يأتي بمجدٍ ليدين الأحياء والأموات، الذي لا فناء لملكه.\n\nوبالروح القدس، الرب المحيي، المنبثق من الآب، الذي هو مع الآب والابن مسجودٌ له وممجَّد، الناطق بالأنبياء.\n\nوبكنيسةٍ واحدة، جامعة، مقدسة، رسولية. وأعترف بمعموديةٍ واحدة لمغفرة الخطايا. وأترجّى قيامة الموتى، والحياة في الدهر الآتي. آمين."}, {"id": "jesus-prayer", "cat": "صلوات يومية", "title": "صلاة يسوع", "body": "أيها الرب يسوع المسيح، ابن الله، ارحمني أنا الخاطئ."}, {"id": "theotokos", "cat": "والدة الإله", "title": "يا والدة الإله العذراء", "body": "يا والدة الإله العذراء، افرحي يا مريم الممتلئة نعمة، الرب معك. مباركةٌ أنتِ في النساء، ومباركٌ ثمرة بطنك، لأنك ولدتِ مخلّص نفوسنا."}, {"id": "axion-estin", "cat": "والدة الإله", "title": "بواجب الاستئهال", "body": "بواجب الاستئهال حقاً نغبّط والدة الإله الدائمة الطوبى البريئة من كل العيوب أمّ إلهنا. يا من هي أكرم من الشيروبيم وأرفع مجداً بغير قياس من السيرافيم، التي بغير فساد ولدت كلمة الله، حقاً إنك والدة الإله، إياك نعظّم."}, {"id": "ephrem", "cat": "الصوم الكبير", "title": "صلاة القديس أفرام السرياني", "body": "أيها الرب وسيّد حياتي، أعتقني من روح البطالة والفضول وحب الرئاسة والكلام البطّال.\n\nوأنعم عليّ أنا عبدك الخاطئ بروح العفة واتضاع الفكر والصبر والمحبة.\n\nنعم يا ملكي وإلهي، هب لي أن أعرف ذنوبي وعيوبي وألا أدين إخوتي، فإنك مبارك إلى دهر الداهرين. آمين."}, {"id": "before-meal", "cat": "صلوات المائدة", "title": "قبل الطعام", "body": "أيها المسيح الإله، بارك طعام وشراب عبيدك، لأنك قدوس كل حين، الآن وكل أوان وإلى دهر الداهرين. آمين."}, {"id": "after-meal", "cat": "صلوات المائدة", "title": "بعد الطعام", "body": "نشكرك أيها المسيح إلهنا لأنك أشبعتنا من خيراتك الأرضية، فلا تحرمنا ملكوتك السماوي."}]};
+const KEY = 'salawat.v1';
+let memory = null;
+function load(){ try{ const s = localStorage.getItem(KEY); if(s) return JSON.parse(s); }catch(e){} return memory || {base:SEED, edits:{}, deleted:[], pin:null, size:21}; }
+let S = load();
+function save(){ memory = S; try{ localStorage.setItem(KEY, JSON.stringify(S)); return true; }catch(e){ alert('تعذّر الحفظ على هذا الجهاز'); return false; } }
+if (SEED.version > S.base.version) S.base = SEED;
+function all(){
+  const m = new Map(S.base.prayers.map(p=>[p.id,p]));
+  for (const [id,p] of Object.entries(S.edits)) m.set(id,p);
+  S.deleted.forEach(id=>m.delete(id));
+  return [...m.values()];
+}
+const cats = () => [...new Set(all().map(p=>p.cat))];
+const $ = id => document.getElementById(id);
+function el(tag, props={}, ...kids){ const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }
+const btn = (text, fn, cls='btn') => el('button',{className:cls,type:'button',onclick:fn},text);
+let admin = false;
+const go = h => { location.hash = h; };
+const item = p => btn(p.title, ()=>go('p/'+encodeURIComponent(p.id)), 'item');
+
+function render(){
+  const [page, rawArg] = location.hash.slice(1).split('/');
+  const arg = rawArg ? decodeURIComponent(rawArg) : '';
+  if (page !== 'admin' && page !== 'edit') admin = false;
+  const main = $('main'); main.replaceChildren(); $('tools').replaceChildren();
+  $('back').style.visibility = page ? 'visible' : 'hidden';
+  const title = t => $('title').textContent = t;
+  if (page === 'c') {
+    title(arg); main.append(...all().filter(p=>p.cat===arg).map(item));
+  } else if (page === 'p') {
+    const p = all().find(x=>x.id===arg); if(!p) return go('');
+    title(p.title);
+    const size = d => { S.size = Math.min(36, Math.max(16, S.size+d)); save(); document.documentElement.style.setProperty('--size', S.size+'px'); };
+    $('tools').append(btn('أ+', ()=>size(2), ''), ' ', btn('أ−', ()=>size(-2), ''));
+    main.append(el('div',{className:'body'},p.body));
+  } else if (page === 'admin') { title('الإدارة'); admin ? adminPage(main) : loginPage(main); }
+  else if (page === 'edit') { if(!admin) return go('admin'); editPage(main, all().find(p=>p.id===arg), title); }
+  else {
+    title('☦ صلواتي');
+    const search = el('input',{type:'search',placeholder:'ابحث عن صلاة…'});
+    const out = el('div');
+    const plain = s => s.replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
+    const show = () => {
+      const q = plain(search.value.trim()); out.replaceChildren();
+      if (q) { const hits = all().filter(p=>plain(p.title+' '+p.body).includes(q)); out.append(...(hits.length?hits.map(item):[el('p',{},'لا توجد نتائج')])); return; }
+      const g = el('div',{className:'grid'});
+      cats().forEach(c=>g.append(el('button',{className:'item tile',onclick:()=>go('c/'+encodeURIComponent(c))}, el('b',{},c), el('small',{},'عدد الصلوات: '+all().filter(p=>p.cat===c).length))));
+      out.append(g);
+    };
+    search.oninput = show; show();
+    main.append(search, out, el('p',{style:'text-align:center;margin-top:30px'}, btn('الإدارة', ()=>go('admin'), 'btn alt')));
+  }
+  window.scrollTo(0,0);
+}
+
+function loginPage(main){
+  const pin = el('input',{type:'password',inputMode:'numeric',placeholder:S.pin?'الرمز السرّي':'اختر رمزاً سرّياً (٤ خانات على الأقل)'});
+  const enter = () => {
+    if (!S.pin) { if (pin.value.length<4) return alert('الرمز قصير'); S.pin = pin.value; save(); }
+    else if (pin.value !== S.pin) return alert('رمز غير صحيح');
+    admin = true; render();
+  };
+  pin.onkeydown = e => { if(e.key==='Enter') enter(); };
+  main.append(pin, btn('دخول', enter));
+}
+
+function exportText(){ return JSON.stringify({version:Date.now(), prayers:all()}, null, 1); }
+
+function pinForm(){
+  const field = ph => el('input',{type:'password',inputMode:'numeric',placeholder:ph});
+  const old = field('الرمز الحالي'), a = field('الرمز الجديد (٤ خانات على الأقل)'), b = field('أعد كتابة الرمز الجديد');
+  const box = el('div',{hidden:true}, old, a, b, btn('حفظ الرمز', ()=>{
+    if (old.value !== S.pin) return alert('الرمز الحالي غير صحيح');
+    if (a.value.length < 4) return alert('الرمز قصير');
+    if (a.value !== b.value) return alert('الرمزان غير متطابقين');
+    S.pin = a.value; if (save()) { alert('تم تغيير الرمز'); render(); }
+  }));
+  return el('div',{}, btn('تغيير الرمز السرّي', ()=>{ box.hidden = !box.hidden; }, 'btn alt'), box);
+}
+
+function adminPage(main){
+  const file = el('input',{type:'file',accept:'.json,application/json',hidden:true});
+  file.onchange = async () => {
+    try {
+      const d = JSON.parse(await file.files[0].text());
+      if (!Array.isArray(d.prayers) || !d.prayers.every(p=>p && ['id','cat','title','body'].every(k=>typeof p[k]==='string'))) throw 0;
+      if (!confirm('استبدال كل الصلوات بمحتوى الملف؟')) return;
+      S.base = {version:d.version||1, prayers:d.prayers}; S.edits = {}; S.deleted = []; save(); render();
+    } catch(e) { alert('ملف غير صالح'); }
+  };
+  main.append(
+    btn('+ إضافة صلاة', ()=>go('edit/new')),
+    btn('تصدير prayers.json', ()=>{ const a = el('a',{href:URL.createObjectURL(new Blob([exportText()],{type:'application/json'})),download:'prayers.json'}); document.body.append(a); a.click(); a.remove(); }, 'btn alt'),
+    btn('استيراد ملف', ()=>file.click(), 'btn alt'), file,
+    el('p',{}, el('small',{},'ما تضيفه يُحفظ على هذا الهاتف. لإيصاله إلى الجميع: صدّر الملف وارفعه إلى موقع التطبيق مكان القديم.')),
+    pinForm());
+  cats().forEach(c=>{
+    main.append(el('h2',{},c));
+    all().filter(p=>p.cat===c).forEach(p=>main.append(el('div',{className:'row'},
+      btn(p.title, ()=>go('edit/'+encodeURIComponent(p.id)), 'item'),
+      btn('حذف', ()=>{ if(confirm('حذف «'+p.title+'»؟')){ S.deleted.push(p.id); delete S.edits[p.id]; save(); render(); } }, 'btn alt'))));
+  });
+}
+
+function editPage(main, p, title){
+  title(p ? 'تعديل صلاة' : 'صلاة جديدة');
+  const t = el('input',{placeholder:'عنوان الصلاة',value:p?p.title:''});
+  const c = el('input',{placeholder:'القسم (مثلاً: صلوات الصباح)',value:p?p.cat:''});
+  c.setAttribute('list','cl');
+  const list = el('datalist',{id:'cl'}, ...cats().map(x=>el('option',{value:x})));
+  const b = el('textarea',{rows:12,placeholder:'نص الصلاة',value:p?p.body:''});
+  main.append(t, c, list, b, btn('حفظ', ()=>{
+    if(![t,c,b].every(x=>x.value.trim())) return alert('املأ كل الحقول');
+    const id = p ? p.id : 'u'+Date.now().toString(36);
+    S.edits[id] = {id, title:t.value.trim(), cat:c.value.trim(), body:b.value.trim()};
+    if (save()) go('admin');
+  }));
+}
+
+$('back').onclick = () => {
+  const [page, a] = location.hash.slice(1).split('/');
+  if (page==='p') { const p = all().find(x=>x.id===decodeURIComponent(a)); go(p?'c/'+encodeURIComponent(p.cat):''); }
+  else go(page==='edit' ? 'admin' : '');
+};
+window.onhashchange = render;
+document.documentElement.style.setProperty('--size', S.size+'px');
+render();
+
+// Newer published prayers replace the stored set; the copy stays on the phone.
+fetch('prayers.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+  if (d && Array.isArray(d.prayers) && d.version > S.base.version) {
+    S.base = d;
+    const pub = new Map(d.prayers.map(p=>[p.id, JSON.stringify([p.title,p.cat,p.body])]));
+    for (const [id,p] of Object.entries(S.edits)) if (pub.get(id) === JSON.stringify([p.title,p.cat,p.body])) delete S.edits[id];
+    S.deleted = S.deleted.filter(id=>pub.has(id));
+    save(); if (!/^#(edit|admin)/.test(location.hash)) render();
+  }
+}).catch(()=>{});
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
