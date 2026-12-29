@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>صلواتي</title>
+<title>الصلوات اليومية الأرثوذكسيّة</title>
 <meta name="theme-color" content="#5a1a22">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="صلواتي">
+<meta name="apple-mobile-web-app-title" content="الصلوات اليومية الأرثوذكسيّة">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
@@ -75,7 +75,7 @@ function render(){
   } else if (page === 'admin') { title('الإدارة'); admin ? adminPage(main) : loginPage(main); }
   else if (page === 'edit') { if(!admin) return go('admin'); editPage(main, all().find(p=>p.id===arg), title); }
   else {
-    title('☦ صلواتي');
+    title('☦ الصلوات اليومية الأرثوذكسيّة');
     const search = el('input',{type:'search',placeholder:'ابحث عن صلاة…'});
     const out = el('div');
     const plain = s => s.replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
