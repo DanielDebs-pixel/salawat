@@ -87,7 +87,7 @@ function render(){
       out.append(g);
     };
     search.oninput = show; show();
-    main.append(search, out, el('p',{style:'text-align:center;margin-top:30px'}, btn('الإدارة', ()=>go('admin'), 'btn alt')));
+    main.append(search, out);
   }
   window.scrollTo(0,0);
 }
@@ -161,6 +161,14 @@ $('back').onclick = () => {
   if (page==='p') { const p = all().find(x=>x.id===decodeURIComponent(a)); go(p?'c/'+encodeURIComponent(p.cat):''); }
   else go(page==='edit' ? 'admin' : '');
 };
+// Admin is hidden: tap the main page title 7 times quickly.
+let taps = 0, lastTap = 0;
+$('title').onclick = () => {
+  if (location.hash.length > 1) return;
+  const now = Date.now(); taps = now - lastTap < 700 ? taps + 1 : 1; lastTap = now;
+  if (taps >= 7) { taps = 0; go('admin'); }
+};
+$('title').style.cssText = 'user-select:none;-webkit-user-select:none;touch-action:manipulation';
 window.onhashchange = render;
 document.documentElement.style.setProperty('--size', S.size+'px');
 render();
